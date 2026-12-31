@@ -12,6 +12,7 @@
 
 #include <poll.h>
 #include <sys/ioctl.h>
+#include <atomic>
 #include <fstream>
 #include <thread>
 
@@ -120,7 +121,13 @@ class XiaomiMistUdfpsHandler : public UdfpsHandler {
     void init(fingerprint_device_t* device) {
         mDevice = device;
         touch_fd_ = android::base::unique_fd(open(TOUCH_DEV_PATH, O_RDWR));
+        if (touch_fd_ < 0) {
+            LOG(ERROR) << "failed to open " << TOUCH_DEV_PATH << ", err: " << errno;
+        }
         disp_fd_ = android::base::unique_fd(open(DISP_FEATURE_PATH, O_RDWR));
+        if (disp_fd_ < 0) {
+            LOG(ERROR) << "failed to open " << DISP_FEATURE_PATH << ", err: " << errno;
+        }
 
         // Thread to listen for fod ui changes
         std::thread([this]() {
@@ -182,11 +189,13 @@ class XiaomiMistUdfpsHandler : public UdfpsHandler {
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_PRESSED);
         
         // Turn on HBM
-        struct disp_local_hbm_req displayLhbmRequest = {
-                .base = displayBasePrimary,
-                .local_hbm_value = LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT,
-        };
-        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        if (disp_fd_ >= 0) {
+            struct disp_local_hbm_req displayLhbmRequest = {
+                    .base = displayBasePrimary,
+                    .local_hbm_value = LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT,
+            };
+            ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        }
         
         // Ensure touchscreen is aware of the press state
         setFingerDown(true);
@@ -199,11 +208,13 @@ class XiaomiMistUdfpsHandler : public UdfpsHandler {
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_RELEASED);
         
         // Turn off HBM
-        struct disp_local_hbm_req displayLhbmRequest = {
-                .base = displayBasePrimary,
-                .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
-        };
-        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        if (disp_fd_ >= 0) {
+            struct disp_local_hbm_req displayLhbmRequest = {
+                    .base = displayBasePrimary,
+                    .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
+            };
+            ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        }
         
         // Ensure touchscreen is aware of the press state
         setFingerDown(false);
@@ -223,11 +234,13 @@ class XiaomiMistUdfpsHandler : public UdfpsHandler {
             case AcquiredInfo::IMMOBILE:
             case AcquiredInfo::LIFT_TOO_SOON:
                 {
-                    struct disp_local_hbm_req displayLhbmRequest = {
-                        .base = displayBasePrimary,
-                        .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
-                    };
-                    ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+                    if (disp_fd_ >= 0) {
+                        struct disp_local_hbm_req displayLhbmRequest = {
+                            .base = displayBasePrimary,
+                            .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
+                        };
+                        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+                    }
                     break;
                 }
             default:
@@ -249,11 +262,13 @@ class XiaomiMistUdfpsHandler : public UdfpsHandler {
         setFodStatus(FOD_STATUS_OFF);
         
         // Turn off HBM on cancel
-        struct disp_local_hbm_req displayLhbmRequest = {
-            .base = displayBasePrimary,
-            .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
-        };
-        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        if (disp_fd_ >= 0) {
+            struct disp_local_hbm_req displayLhbmRequest = {
+                .base = displayBasePrimary,
+                .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
+            };
+            ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        }
     }
 
     void onAuthenticationSucceeded() {
@@ -271,21 +286,29 @@ class XiaomiMistUdfpsHandler : public UdfpsHandler {
     fingerprint_device_t* mDevice;
     android::base::unique_fd touch_fd_;
     android::base::unique_fd disp_fd_;
-    bool mAuthSuccess = false;
+    std::atomic<bool> mAuthSuccess{false};
 
     void setFodStatus(int value) {
+        if (touch_fd_ < 0) return;
         ioctl(touch_fd_.get(), TOUCH_IOC_SELECT_TOUCH_ID, MI_DISP_PRIMARY);
         touch_base data = {
+            .touch_id = MI_DISP_PRIMARY,
+            .cmd = SET_CUR_VALUE,
             .mode = Touch_Fod_Enable,
+            .data_len = 1,
             .data_buf = {value},
         };
         ioctl(touch_fd_.get(), TOUCH_IOC_COMMON_DATA, &data);
     }
 
     void setFingerDown(bool pressed) {
+        if (touch_fd_ < 0) return;
         ioctl(touch_fd_.get(), TOUCH_IOC_SELECT_TOUCH_ID, MI_DISP_PRIMARY);
         touch_base data = {
+            .touch_id = MI_DISP_PRIMARY,
+            .cmd = SET_CUR_VALUE,
             .mode = THP_FOD_DOWNUP_CTL,
+            .data_len = 1,
             .data_buf = {pressed ? 1 : 0},
         };
         ioctl(touch_fd_.get(), TOUCH_IOC_COMMON_DATA, &data);

@@ -1,6 +1,18 @@
+# Camera
+ro.camera.enableCamera1MaxZsl=1
+ro.vendor.mi_sf.video_or_camera_fps.support=false
+
 # Fingerprint
 persist.vendor.fingerprint.type=udfps_optical
 persist.vendor.fingerprint.sensor_location=540|2198|89
+ro.hardware.fp.fod=true
+ro.hardware.fp.fod.location=low
+ro.hardware.fp.fod.touch.ctl.version=2.0
+ro.hardware.fp.fod.lowlight.lux.threshold=3
+ro.hardware.fp.fod.lowlight.brightness.threshold=411
+persist.vendor.sys.fp.fod.location.X_Y=451,2109
+persist.vendor.sys.fp.fod.size.width_height=178,178
+ro.vendor.display.fod_monitor_default_fps=120
 
 # Sensors
 ro.vendor.sensors.xiaomi.udfps=true

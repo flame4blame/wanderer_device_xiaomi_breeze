@@ -51,9 +51,9 @@ on post-fs-data
     setprop persist.vendor.ssr.restart_level ALL_ENABLE
 
     # Enable modem/adsp/cdsp coredump
-    write sys/class/remoteproc/remoteproc0/coredump enabled
-    write sys/class/remoteproc/remoteproc1/coredump enabled
-    write sys/class/remoteproc/remoteproc2/coredump enabled
+    write /sys/class/remoteproc/remoteproc0/coredump enabled
+    write /sys/class/remoteproc/remoteproc1/coredump enabled
+    write /sys/class/remoteproc/remoteproc2/coredump enabled
 
     # Thermal
     mkdir /data/vendor/thermal 0771 root system
