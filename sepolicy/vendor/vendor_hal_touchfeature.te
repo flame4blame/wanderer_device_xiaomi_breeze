@@ -1,0 +1,29 @@
+type vendor_hal_touchfeature_default, domain;
+type vendor_hal_touchfeature_default_exec, exec_type, file_type, vendor_file_type;
+type vendor_hal_touchfeature_service, hal_service_type, protected_service, service_manager_type;
+
+binder_use(vendor_hal_touchfeature_default)
+init_daemon_domain(vendor_hal_touchfeature_default)
+
+add_service(vendor_hal_touchfeature_default, vendor_hal_touchfeature_service)
+binder_call(vendor_hal_touchfeature_default, servicemanager)
+binder_call(vendor_hal_touchfeature_default, system_server)
+binder_call(system_server, vendor_hal_touchfeature_default)
+allow system_server vendor_hal_touchfeature_service:service_manager find;
+
+allow vendor_hal_touchfeature_default vendor_touch_device:chr_file rw_file_perms;
+allow vendor_hal_touchfeature_default vendor_touch_data_file:dir create_dir_perms;
+allow vendor_hal_touchfeature_default vendor_touch_data_file:file create_file_perms;
+allow vendor_hal_touchfeature_default vendor_sysfs_touch:dir r_dir_perms;
+allow vendor_hal_touchfeature_default vendor_sysfs_touch:file rw_file_perms;
+allow vendor_hal_touchfeature_default vendor_proc_touch:file rw_file_perms;
+
+type vendor_touch_init_shell, domain;
+allow vendor_touch_init_shell vendor_shell_exec:file rx_file_perms;
+allow vendor_touch_init_shell vendor_toolbox_exec:file rx_file_perms;
+allow vendor_touch_init_shell vendor_touch_device:chr_file rw_file_perms;
+allow vendor_touch_init_shell vendor_touch_data_file:dir create_dir_perms;
+allow vendor_touch_init_shell vendor_touch_data_file:file create_file_perms;
+allow vendor_touch_init_shell vendor_sysfs_touch:dir r_dir_perms;
+allow vendor_touch_init_shell vendor_sysfs_touch:file rw_file_perms;
+allow vendor_touch_init_shell vendor_proc_touch:file rw_file_perms;

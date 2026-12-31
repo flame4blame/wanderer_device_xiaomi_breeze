@@ -4,3 +4,10 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default u:object_r:hal_fingerprint_
 
 # Mlipay
 vendor.xiaomi.hardware.mlipay.IMlipayService/default u:object_r:hal_mlipay_service:s0
+
+# NFC / Secure Element (TMS)
+vendor.tms.tmsnfc_aidl.ITmsNfc/default u:object_r:vendor_tmsnfc_service:s0
+vendor.tms.tmsese_aidl.ITmsEse/default u:object_r:vendor_tmsese_service:s0
+
+# TouchFeature
+vendor.xiaomi.hw.touchfeature.ITouchFeature/default u:object_r:vendor_hal_touchfeature_service:s0

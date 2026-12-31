@@ -19,6 +19,12 @@ allow hal_fingerprint_default vendor_dmabuf_qseecom_ta_heap_device:chr_file { io
 allow hal_fingerprint_default vendor_fingerprint_device:chr_file rw_file_perms;
 allow hal_fingerprint_default vendor_sysfs_fpc_attr:dir { open read search };
 allow hal_fingerprint_default vendor_sysfs_fpc_attr:file { open read write };
-allow hal_fingerprint_default vendor_sysfs_displayfeature:file { open write };
+allow hal_fingerprint_default vendor_sysfs_displayfeature:dir search;
+allow hal_fingerprint_default vendor_sysfs_displayfeature:file { open read write };
+allow hal_fingerprint_default vendor_displayfeature_device:chr_file rw_file_perms;
+allow hal_fingerprint_default vendor_touch_device:chr_file rw_file_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:dir create_dir_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:file create_file_perms;
+allow hal_fingerprint_default mnt_vendor_file:dir search;
 allow hal_fingerprint_default vendor_sysfs_fingerprint:dir { open read search };
 allow hal_fingerprint_default vendor_sysfs_fingerprint:file { open read write };

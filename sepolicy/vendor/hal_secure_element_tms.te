@@ -1,0 +1,6 @@
+type vendor_tmsese_service, hal_service_type, protected_service, service_manager_type;
+
+add_service(hal_secure_element_default, vendor_tmsese_service)
+allow hal_secure_element_default vendor_tms_ese_device:chr_file rw_file_perms;
+allow hal_secure_element_default vendor_secure_element_vendor_data_file:dir create_dir_perms;
+allow hal_secure_element_default vendor_secure_element_vendor_data_file:file create_file_perms;

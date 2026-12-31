@@ -1,0 +1,10 @@
+type vendor_tmsnfc_service, hal_service_type, protected_service, service_manager_type;
+
+add_service(hal_nfc_default, vendor_tmsnfc_service)
+allow hal_nfc_default vendor_tms_nfc_device:chr_file rw_file_perms;
+allow hal_nfc_default vendor_nfc_vendor_data_file:dir create_dir_perms;
+allow hal_nfc_default vendor_nfc_vendor_data_file:file create_file_perms;
+allow hal_nfc_default vendor_nfc_vendor_data_file:sock_file create_file_perms;
+allow hal_nfc_default vendor_sysfs_nfc:dir r_dir_perms;
+allow hal_nfc_default vendor_sysfs_nfc:file rw_file_perms;
+allow hal_nfc_default vendor_proc_tms:file rw_file_perms;

@@ -1,2 +1,12 @@
+# Display
+type vendor_displayfeature_device, dev_type;
+
 # Fingerprint
 type vendor_fingerprint_device, dev_type;
+
+# NFC / Secure Element (TMS)
+type vendor_tms_nfc_device, dev_type;
+type vendor_tms_ese_device, dev_type;
+
+# Touch
+type vendor_touch_device, dev_type;

@@ -11,10 +11,14 @@ ro.vendor.oem.psno u:object_r:vendor_sno_prop:s0
 ro.vendor.oem.sno u:object_r:vendor_sno_prop:s0
 
 # Fingerprint
+persist.vendor.fingerprint. u:object_r:vendor_fp_prop:s0
+persist.vendor.sys.fp.fod. u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.info u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.module u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.uid u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.vendor u:object_r:vendor_fp_prop:s0
+ro.hardware.fp.fod u:object_r:vendor_fp_prop:s0
+ro.vendor.sensors.xiaomi.udfps u:object_r:vendor_fp_prop:s0
 
 # Mlipay
 odm.security.rootpub.load u:object_r:vendor_payment_security_prop:s0

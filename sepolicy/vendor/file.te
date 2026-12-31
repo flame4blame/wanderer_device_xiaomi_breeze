@@ -7,9 +7,17 @@ type vendor_sysfs_fpc_attr, fs_type, sysfs_type;
 # Mac Address
 type vendor_mac_vendor_data_file, data_file_type, file_type, mlstrustedobject;
 
+# NFC / Secure Element (TMS)
+type vendor_sysfs_nfc, fs_type, sysfs_type;
+type vendor_proc_tms, fs_type, proc_type;
+
 # Proximity
 type proc_tp_virtual_proximity, fs_type, proc_type;
 type sysfs_tp_virtual_prox, fs_type, sysfs_type;
 
 # Thermal
 type thermal_data_file, data_file_type, file_type;
+
+# Touch
+type vendor_touch_data_file, data_file_type, file_type;
+type vendor_proc_touch, fs_type, proc_type;

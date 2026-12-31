@@ -1,11 +1,24 @@
+# Battery
+/(vendor|system/vendor)/bin/batterysecret u:object_r:batterysecret_exec:s0
+
 # Display
+/dev/mi_display/disp_feature u:object_r:vendor_displayfeature_device:s0
 /sys/devices/virtual/mi_display/disp_feature/disp-DSI-+[0-1](/.*)? u:object_r:vendor_sysfs_displayfeature:s0
 
 # Fingerprint
 /dev/goodix_fp u:object_r:vendor_fingerprint_device:s0
 /dev/silead_fp u:object_r:vendor_fingerprint_device:s0
+/dev/xiaomi-fp u:object_r:vendor_fingerprint_device:s0
 /data/vendor/gf_data(/.*)? u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/fpc(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/goodix(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/silead(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/fpdata(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/fpdump(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/fingerprint(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/mnt/vendor/persist/fingerprint(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/mnt/vendor/persist/fpc(/.*)? u:object_r:fingerprint_vendor_data_file:s0
+/mnt/vendor/persist/goodix(/.*)? u:object_r:fingerprint_vendor_data_file:s0
 /sys/devices/platform/soc/soc:fpc1020(/.*?) u:object_r:vendor_sysfs_fpc_attr:s0
 /(vendor|system/vendor)/bin/hw/vendor\.silead\.hardware\.fingerprintext-service u:object_r:hal_fingerprint_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi u:object_r:hal_fingerprint_default_exec:s0
@@ -13,12 +26,29 @@
 # MliPay
 /(odm|vendor/odm|system/vendor)/bin/mlipayd u:object_r:hal_mlipay_default_exec:s0
 
+# NFC / Secure Element (TMS)
+/dev/tms_nfc u:object_r:vendor_tms_nfc_device:s0
+/dev/tms_ese u:object_r:vendor_tms_ese_device:s0
+/data/vendor/nfc_socket(/.*)? u:object_r:vendor_nfc_vendor_data_file:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.nfc-service-tms u:object_r:hal_nfc_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.secure_element-service-tms u:object_r:hal_secure_element_default_exec:s0
+
 # Sensors
 /vendor/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal u:object_r:hal_sensors_default_exec:s0
 
 # Thermal
 /(vendor|system/vendor)/bin/mi_thermald u:object_r:mi_thermald_exec:s0
 /data/vendor/thermal(/.*)? u:object_r:thermal_data_file:s0
+
+# Touch
+/dev/xiaomi-touch u:object_r:vendor_touch_device:s0
+/dev/xiaomi-touch-knock u:object_r:vendor_touch_device:s0
+/dev/xiaomi-thp u:object_r:vendor_touch_device:s0
+/dev/gamekey u:object_r:vendor_touch_device:s0
+/data/vendor/touch(/.*)? u:object_r:vendor_touch_data_file:s0
+/data/vendor/bsplog(/.*)? u:object_r:vendor_touch_data_file:s0
+/data/vendor/mqsas_common(/.*)? u:object_r:vendor_touch_data_file:s0
+/(odm|vendor/odm|system/vendor/odm)/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service u:object_r:vendor_hal_touchfeature_default_exec:s0
 
 # Vibrator
 /(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.vibrator\.service\.xiaomi u:object_r:hal_vibrator_default_exec:s0
