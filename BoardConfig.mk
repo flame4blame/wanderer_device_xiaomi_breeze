@@ -156,6 +156,17 @@ BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
     nvt_36672c_n19.ko \
     xiaomi_touch.ko
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+# Transitive deps of fts_8725.ko, nvt_36672c_n19.ko, and msm_drm.ko
+# (Infinity X does not ship lineage/scripts/collect-kernel-module-deps)
+BOOT_KERNEL_MODULES += \
+    hardware_info.ko \
+    hdcp_qseecom_dlkm.ko \
+    ktd3136_bl.ko \
+    ocp2131_bias.ko \
+    xiaomi_headset_touch_notifier.ko \
+    xiaomi_panel_notifier.ko \
+    xiaomi_touch_notifier.ko \
+    xiaomi_usb_touch_notifier.ko
 TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
 
@@ -273,3 +284,6 @@ WIFI_DRIVER_STATE_OFF := "OFF"
 WIFI_DRIVER_STATE_ON := "ON"
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
+
+# Allow prebuilt JNI .so copies under system_ext/priv-app/MiuiCamera/lib/arm64
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
