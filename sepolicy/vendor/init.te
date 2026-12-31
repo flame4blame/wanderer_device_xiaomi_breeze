@@ -10,3 +10,7 @@ set_prop(vendor_init, vendor_qcc_prop)
 allow init debugfs_tracing_debug:dir mounton;
 allow vendor_init device:chr_file getattr;
 
+recovery_only(`
+    allow init vendor_sysfs_rproc_state:file rw_file_perms;
+')
+

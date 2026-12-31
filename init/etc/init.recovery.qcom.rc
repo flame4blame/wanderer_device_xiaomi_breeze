@@ -39,3 +39,15 @@ on property:ro.boot.usbcontroller=*
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+    # Mount modem firmware at /firmware (ueventd searches /firmware/image/)
+    # without shadowing touch firmware in /vendor/firmware, then boot ADSP
+    # via remoteproc so PMIC GLINK exposes /sys/class/power_supply/battery
+    # without adding audio-kernel modules to vendor_boot.
+    mkdir /firmware 0771 system system
+    mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /firmware ro wait shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0
+    write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0/state start
+    write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc1/state start
+    write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc2/state start
+    write /sys/devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc3/state start
+    wait /sys/class/power_supply/battery
